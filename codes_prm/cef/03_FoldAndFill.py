@@ -10,8 +10,9 @@
 #                   2023-03-22  Filling in from RBF output 24 days for wider gaps signa 16, 48, 96
 #                   2023-10-30  QA bits: 4-NAN, 3-RBF32, 2-RBF-16, 1-monthly/original, 0-noData
 #                   2026-04-17  nf revisited changes: new RBF input with >3 sigmas
-# :TO-DOs:          improve speed - it is painfully slow... -> xarray?
-#                   clean to free ram
+# :CONTRIBUTOR: Friedrich Tschirpke
+# :UPDATES: 11 June 2026 Remove iteration over all tiles in favor of Nextflow parallelization.
+# :VERSION: 1.1
 # -
 
 

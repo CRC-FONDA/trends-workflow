@@ -6,6 +6,9 @@
 # :STATUS:          experimental
 # :VERSION: 1.0
 # :UPDATES:     17 Apr 2026: nf revisited changes 
+# :CONTRIBUTOR: Friedrich Tschirpke
+# :UPDATES: 11 June 2026 Remove iteration over all tiles in favor of Nextflow parallelization.
+# :VERSION: 1.1
 # -
 
 # :ENVIRONMENT: #

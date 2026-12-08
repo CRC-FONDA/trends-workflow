@@ -4,6 +4,9 @@
 # :AUTHOR: Katarzyna Ewa Lewinska
 # :DATE: 26 April 2023
 # :VERSION: 1.0
+# :CONTRIBUTOR: Friedrich Tschirpke
+# :UPDATES: 11 June 2026 Remove iteration over all tiles in favor of Nextflow parallelization.
+# :VERSION: 1.1
 #-
 
 #!/usr/bin/env Rscript

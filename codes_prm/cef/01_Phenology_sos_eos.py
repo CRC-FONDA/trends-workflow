@@ -8,6 +8,9 @@
 # :UPDATES:     2023-03-27  pass parameters from the command line; iterate through all tiles in the cube
 #                           Linux-Win path compatibility
 #               17 Apr 2026: nf revisited changes 
+# :CONTRIBUTOR: Friedrich Tschirpke
+# :UPDATES: 27 May 2026 Remove iteration over all tiles in favor of Nextflow parallelization.
+# :VERSION: 1.1
 # -
 
 # :ENVIRONMENT: #

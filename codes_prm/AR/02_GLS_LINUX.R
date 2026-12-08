@@ -7,6 +7,9 @@
 # :UPDATES:         11.05.2023:   Linux implementation without ncore
 # :VERSION: 1.1
 # :UPDATES:         2026-04-17  nf revisited changes: new RBF input with >3 sigmas
+# :CONTRIBUTOR:     Friedrich Tschirpke
+# :UPDATES:         29 June 2026: Update to terra package
+# :VERSION: 1.2
 #-
 
 #!/usr/bin/env Rscript
