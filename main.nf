@@ -1,4 +1,4 @@
-include { FORCE_HIGHER_LEVEL } from './modules/force.nf'
+include { FORCE_HIGHER_LEVEL } from './modules/force-higher_level.nf'
 include { PHENOLOGY_SOS_EOS } from './modules/phenology_sos_eos.nf'
 include { FOLD_AND_FILL } from './modules/fold_and_fill.nf'
 include { CEF } from './modules/cef.nf'
