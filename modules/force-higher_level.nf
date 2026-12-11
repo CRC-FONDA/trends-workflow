@@ -180,6 +180,10 @@ process FORCE_HIGHER_LEVEL {
         CHUNKSIZE="CHUNK_SIZE = \$TILESIZE"
     fi
 
+    # move datacube definition file to ard dir
+    mv "$cube" "${dirLower}/datacube-definition.prj"
+
+
     PARAM=./tsa_${id}.prm
     cat <<EOF > \$PARAM
     ++PARAM_TSA_START++
