@@ -181,7 +181,7 @@ process FORCE_HIGHER_LEVEL {
     fi
 
     # move datacube definition file to ard dir
-    mv "$cube" "${dirLower}/datacube-definition.prj"
+    mv "$cube" "${ardDir}/datacube-definition.prj"
 
 
     PARAM=./tsa_${id}.prm
