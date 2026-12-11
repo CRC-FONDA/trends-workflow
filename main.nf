@@ -6,23 +6,33 @@ include { AR } from './modules/ar.nf'
 include { GLS } from './modules/gls.nf'
 
 workflow {
-    def cube = "/data/level2_norm/datacube-definition.prj"
+    def ch_cubefile       = channel.value(params.cube_file)
 
-    // def start_date     = "1984-01-01"  // TODO: find correct value
-    // def end_date       = "2025-12-31"  // TODO: find correct value
-    def start_date     = "2023-07-01"  // TODO: remove this test value
-    def end_date       = "2023-12-31"  // TODO: remove this test value
+    def ch_start_date     = channel.value(params.start_date)
+    def ch_end_date       = channel.value(params.end_date)
 
-    def endmembers = Channel.from("gv", "npv", "soil", "shade")
+    def ch_endmember_file = channel.value(params.endmember_file)
+    def ch_endmembers     = channel.of("gv", "npv", "soil", "shade")
 
-    FORCE_HIGHER_LEVEL (params.ids, cube, endmembers, "/data/level2_norm", null, start_date, end_date)
-    PHENOLOGY_SOS_EOS (FORCE_HIGHER_LEVEL.out.ids.filter { id, endmem -> endmem == "gv" } )
+    def ch_input          = channel.of(file(params.input))
+        .map{ dirs -> files("${dirs.toUriString()}/*", type: 'dir', checkIfExists: true) }
+        .flatten()
+        .map{ dir ->
+        log.debug "Found ${dir}"
+        dir 
+        }
+        .map{ scene_dir -> tuple( scene_dir.simpleName, scene_dir) } // [tile_id, tile_dir]
+
+
+    // TODO next mask ([] is placeholder)
+    FORCE_HIGHER_LEVEL (ch_input, ch_cubefile, ch_endmembers, ch_endmember_file, [], ch_start_date, ch_end_date)
+    /* PHENOLOGY_SOS_EOS (FORCE_HIGHER_LEVEL.out.ids.filter { id, endmem -> endmem == "gv" } )
     FOLD_AND_FILL (PHENOLOGY_SOS_EOS.out.ids)
     CEF (FOLD_AND_FILL.out.ids)
     AR (CEF.out.ids)
     def ARids = AR.out.ids.collect()
     def ARpaths = AR.out.paths.collect()
     GLS (ARids, ARpaths)
-    GLS.out.ids.view()
+    GLS.out.ids.view()*/
 }
 

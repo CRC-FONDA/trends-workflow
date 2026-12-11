@@ -4,14 +4,15 @@
 // (see https://github.com/nf-core/rangeland/blob/21003c9efe984e91f7e43eea8de2c1466005105e/modules/local/force-higher_level/main.nf)
 
 process FORCE_HIGHER_LEVEL {
+    tag { id }
 
     container "davidfrantz/force:3.10.04"
     
     input:
-    val(id)
+    tuple val(id), path(ardDir)
     path(cube)
     val(endmember)
-    path(ardDir)
+    val(endmember_file)
     path(maskDir)
     val(start_date)
     val(end_date)
@@ -28,13 +29,16 @@ process FORCE_HIGHER_LEVEL {
     def dirHigher      = "DIR_HIGHER = ./trend"
     def dirProv        = "DIR_PROVENANCE = ./prov"
     
-    def mask           = maskDir.name != 'null'
+    // TODO do we have masks?
+    def mask           = !!maskDir
     def dirMask        = mask ? "DIR_MASK = ./${maskDir}" : "DIR_MASK = NULL"
     def baseMask       = mask ? "BASE_MASK = ${id}"        : "BASE_MASK = NULL"
 
+    // TODO check these
     def sensors_level2 = "LND04 LND05 LND07 LND08 LND09"
     def allow_list     = null
 
+    // TODO check this, actually need to load varying parameters(?) for different endmembers, should import this module under 4 names and have separate config
     def defaultEndmemberNums = ["gv": 1, "npv": 2, "soil": 3, "shade": 4]
     def endmemberNums = task.ext.args?.getAt("OUTPUT_FORMAT") ? task.ext.args["OUTPUT_FORMAT"] : defaultEndmemberNums
     def endmemberNum = endmemberNums.getAt(endmember)
@@ -84,7 +88,7 @@ process FORCE_HIGHER_LEVEL {
     def belowNoise         = task.ext.args?.getAt("BELOW_NOISE")           ? "BELOW_NOISE = ${task.ext.args["BELOW_NOISE"]}"                     : "BELOW_NOISE = 0"
 
     // Processing timeframe
-    def dateRange          = task.ext.args?.getAt("DATE_RANGE")            ? "DATE_RANGE = ${task.ext.args["DATE_RANGE"]}"                       : "DATE_RANGE = 2010-01-01 2019-12-31"
+    def dateRange          = "DATE_RANGE = $start_date $end_date"
     def doyRange           = task.ext.args?.getAt("DOY_RANGE")             ? "DOY_RANGE = ${task.ext.args["DOY_RANGE"]}"                         : "DOY_RANGE = 1 365"
     def dateIgnoreL7       = task.ext.args?.getAt("DATE_IGNORE_LANDSAT_7") ? "DATE_IGNORE_LANDSAT_7 = ${task.ext.args["DATE_IGNORE_LANDSAT_7"]}" : "DATE_IGNORE_LANDSAT_7 = 2099-12-31"
 
@@ -94,7 +98,7 @@ process FORCE_HIGHER_LEVEL {
     def outputTss          = task.ext.args?.getAt("OUTPUT_TSS")            ? "OUTPUT_TSS = ${task.ext.args["OUTPUT_TSS"]}"                       : "OUTPUT_TSS = FALSE"
 
     // Spectral mixture analysis
-    def endmemberFile      = task.ext.args?.getAt("FILE_ENDMEM")           ? "FILE_ENDMEM = ${task.ext.args["FILE_ENDMEM"]}"                     : "FILE_ENDMEM = NULL"
+    def endmemberF         = "FILE_ENDMEM = ${endmember_file}"
     def smaSumToOne        = task.ext.args?.getAt("SMA_SUM_TO_ONE")        ? "SMA_SUM_TO_ONE = ${task.ext.args["SMA_SUM_TO_ONE"]}"               : "SMA_SUM_TO_ONE = TRUE"
     def smaNonNeg          = task.ext.args?.getAt("SMA_NON_NEG")           ? "SMA_NON_NEG = ${task.ext.args["SMA_NON_NEG"]}"                     : "SMA_NON_NEG = TRUE"
     def smaShdNorm         = task.ext.args?.getAt("SMA_SHD_NORM")          ? "SMA_SHD_NORM = ${task.ext.args["SMA_SHD_NORM"]}"                   : "SMA_SHD_NORM = TRUE"
@@ -167,12 +171,8 @@ process FORCE_HIGHER_LEVEL {
     def changePenalty      = task.ext.args?.getAt("CHANGE_PENALTY")        ? "CHANGE_PENALTY = ${task.ext.args["CHANGE_PENALTY"]}"               : "CHANGE_PENALTY = FALSE"
 
     """
-    mkdir -p trend
-    mkdir -p prov
-
-    echo ">>>"
-    ls -lisah /data
-    echo "<<<"
+    mkdir -p ${dirHigher}
+    mkdir -p ${dirProv}
     
     CHUNKSIZE='${chunkSize}'
     if [[ "\$CHUNKSIZE" == "CHUNK_SIZE = 0 0" ]]; then
@@ -219,7 +219,7 @@ process FORCE_HIGHER_LEVEL {
     ${index}
     ${standardizeTss}
     ${outputTss}
-    ${endmemberFile}
+    ${endmemberF}
     ${smaSumToOne}
     ${smaNonNeg}
     ${smaShdNorm}
