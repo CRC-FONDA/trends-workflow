@@ -26,7 +26,7 @@ process FORCE_HIGHER_LEVEL {
     script:
 
     def ardBasePath    = "ard"
-    def dirLower       = "DIR_LOWER = ./${ardBasePath}/${ardDir}"
+    def dirLower       = "DIR_LOWER = ./${ardBasePath}"
 
     def trendsDir      = "trend"
     def dirHigher      = "DIR_HIGHER = ./${trendsDir}"
