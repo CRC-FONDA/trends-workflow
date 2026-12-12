@@ -25,9 +25,14 @@ process FORCE_HIGHER_LEVEL {
 
     script:
 
-    def dirLower       = "DIR_LOWER = ./${ardDir}"
-    def dirHigher      = "DIR_HIGHER = ./trend"
-    def dirProv        = "DIR_PROVENANCE = ./prov"
+    def ardBasePath    = "ard"
+    def dirLower       = "DIR_LOWER = ./${ardBasePath}/${ardDir}"
+
+    def trendsDir      = "trend"
+    def dirHigher      = "DIR_HIGHER = ./${trendsDir}"
+    
+    def provDir        = "prov"
+    def dirProv        = "DIR_PROVENANCE = ./${provDir}"
     
     // TODO do we have masks?
     def mask           = !!maskDir
@@ -171,8 +176,10 @@ process FORCE_HIGHER_LEVEL {
     def changePenalty      = task.ext.args?.getAt("CHANGE_PENALTY")        ? "CHANGE_PENALTY = ${task.ext.args["CHANGE_PENALTY"]}"               : "CHANGE_PENALTY = FALSE"
 
     """
-    mkdir -p ${dirHigher}
-    mkdir -p ${dirProv}
+    mkdir -p ${trendsDir} 
+    mkdir -p ${ardBasePath} 
+    mkdir -p ${provDir}
+    mv ${ardDir} ${ardBasePath} 
     
     CHUNKSIZE='${chunkSize}'
     if [[ "\$CHUNKSIZE" == "CHUNK_SIZE = 0 0" ]]; then
@@ -181,7 +188,7 @@ process FORCE_HIGHER_LEVEL {
     fi
 
     # move datacube definition file to ard dir
-    mv "$cube" "${ardDir}/datacube-definition.prj"
+    mv "$cube" "${ardBasePath}/${ardDir}/datacube-definition.prj"
 
 
     PARAM=./tsa_${id}.prm
