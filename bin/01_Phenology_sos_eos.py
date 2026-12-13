@@ -47,8 +47,8 @@ print(tile)
 outtiledir = os.path.join(cube, tile)
 
 # read in the SoS and EoS data
-sosPath = glob.glob(os.path.join('DSS-POL/*SMA_DSS-POL.tif'))
-eosPath = glob.glob(os.path.join('DES-POL/*SMA_DES-POL.tif'))
+sosPath = glob.glob('*SMA_DSS-POL.tif')
+eosPath = glob.glob('*SMA_DES-POL.tif')
 
 sosStak = rasterio.open(sosPath[0], "r", tiled=True, BIGTIFF='YES')
 sos = sosStak.read()
