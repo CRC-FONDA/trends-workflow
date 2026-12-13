@@ -4,18 +4,14 @@ process PHENOLOGY_SOS_EOS {
     // TODO: consider a smaller image
 
     input:
-    tuple val(id), val(endmember)
+    tuple val(id), val(endmember), path(phenology_files)
 
     output:
     val(id), emit: ids
 
     script:
-
-    // TODO: remove hard-coded path
-    def trendBasePath = "/data/level3"
-
     """
-    python 01_Phenology_sos_eos.py ${trendBasePath}/${endmember} ${id}
+    python 01_Phenology_sos_eos.py . ${id}
     """
 
 }

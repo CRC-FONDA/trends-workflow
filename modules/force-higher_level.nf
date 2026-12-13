@@ -18,10 +18,9 @@ process FORCE_HIGHER_LEVEL {
     val(end_date)
 
     output:
-    tuple val(id), val(endmember)          , emit: ids
-    path ('trend/**/.tif*'), optional: true, emit: trend_files
-    path ('prov/*.txt'),     optional: true, emit: provenance
-    path('*.prm')                          , emit: prm
+    tuple val(id), val(endmember), path('trend/**/*SMA_D[ES]S-POL.tif*'), optional: true, emit: phenology_files
+    path ('prov/*.txt')                                                 , optional: true, emit: provenance
+    path ('*.prm')                                                      , emit: prm
 
     script:
 
@@ -36,7 +35,7 @@ process FORCE_HIGHER_LEVEL {
     
     // TODO do we have masks?
     def mask           = !!maskDir
-    def dirMask        = mask ? "DIR_MASK = ./${maskDir}" : "DIR_MASK = NULL"
+    def dirMask        = mask ? "DIR_MASK = ./${maskDir}"  : "DIR_MASK = NULL"
     def baseMask       = mask ? "BASE_MASK = ${id}"        : "BASE_MASK = NULL"
 
     // TODO check these
@@ -60,7 +59,7 @@ process FORCE_HIGHER_LEVEL {
     def outputFormat       = task.ext.args?.getAt("OUTPUT_FORMAT")         ? "OUTPUT_FORMAT = ${task.ext.args["OUTPUT_FORMAT"]}"                 : "OUTPUT_FORMAT = GTiff"
     def outputOptions      = task.ext.args?.getAt("FILE_OUTPUT_OPTIONS")   ? "FILE_OUTPUT_OPTIONS = ${task.ext.args["FILE_OUTPUT_OPTIONS"]}"     : "FILE_OUTPUT_OPTIONS = NULL"
     def outputExplode      = task.ext.args?.getAt("OUTPUT_EXPLODE")        ? "OUTPUT_EXPLODE = ${task.ext.args["OUTPUT_EXPLODE"]}"               : "OUTPUT_EXPLODE = FALSE"
-    def outputSubDirs      = task.ext.args?.getAt("OUTPUT_SUBFOLDERS")     ? "OUTPUT_SUBFOLDERS = ${task.ext.args["OUTPUT_SUBFOLDERS"]}"         : "OUTPUT_SUBFOLDERS = FALSE"
+    def outputSubDirs      = "OUTPUT_SUBFOLDERS = FALSE"
     def failIfEmpty        = task.ext.args?.getAt("FAIL_IF_EMPTY")         ? "FAIL_IF_EMPTY = ${task.ext.args["FAIL_IF_EMPTY"]}"                 : "FAIL_IF_EMPTY = FALSE"
 
     // Parallel processing

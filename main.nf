@@ -28,8 +28,8 @@ workflow {
     FORCE_HIGHER_LEVEL (ch_input, ch_cubefile, ch_endmembers, ch_endmember_file, [], ch_start_date, ch_end_date)
 
     // TODO is this filter necessary here?
-    PHENOLOGY_SOS_EOS (FORCE_HIGHER_LEVEL.out.ids.filter { id, endmem -> endmem == "gv" } )
-    FOLD_AND_FILL (PHENOLOGY_SOS_EOS.out.ids)
+    PHENOLOGY_SOS_EOS (FORCE_HIGHER_LEVEL.out.phenology_files.filter { id, endmem, phenology_files -> endmem == "gv" } )
+    /*FOLD_AND_FILL (PHENOLOGY_SOS_EOS.out.ids)
     CEF (FOLD_AND_FILL.out.ids)
     AR (CEF.out.ids)
     def ARids = AR.out.ids.collect()
