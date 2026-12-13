@@ -17,7 +17,7 @@ process AR {
 
     """
     mkdir ${outPath}
-    Rscript 01_AR.R ${trendBasePath}/cef/${id} ${id} ${outPath}
+    01_AR.R ${trendBasePath}/cef/${id} ${id} ${outPath}
     """
 
 }

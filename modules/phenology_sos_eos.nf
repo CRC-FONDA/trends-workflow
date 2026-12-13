@@ -11,7 +11,7 @@ process PHENOLOGY_SOS_EOS {
 
     script:
     """
-    python 01_Phenology_sos_eos.py . ${id}
+    01_Phenology_sos_eos.py . ${id}
     """
 
 }

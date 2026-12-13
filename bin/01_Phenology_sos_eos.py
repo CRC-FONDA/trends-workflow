@@ -1,3 +1,6 @@
+#!/usr/bin/env python3
+
+
 # +
 # :Description: The code identifies SoS and EoS from FORCE Phenology output.
 #

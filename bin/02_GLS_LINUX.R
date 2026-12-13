@@ -1,3 +1,6 @@
+#!/usr/bin/env Rscript
+
+
 #+
 # :Description: runs remotePARTS GLS for test sites according to AOI location
 #

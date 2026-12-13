@@ -18,7 +18,7 @@ process GLS {
 
     """
     mkdir ${outPath}
-    Rscript 02_GLS_LINUX.R ar-out/ 'DE' ${outPath}
+    02_GLS_LINUX.R ar-out/ 'DE' ${outPath}
     """
 
 }

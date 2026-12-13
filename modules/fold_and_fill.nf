@@ -15,7 +15,7 @@ process FOLD_AND_FILL {
     def trendBasePath = "/data/level3"
 
     """
-    python 03_FoldAndFill.py ${trendBasePath} ${id}
+    03_FoldAndFill.py ${trendBasePath} ${id}
     """
 
 }

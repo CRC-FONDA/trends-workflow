@@ -1,3 +1,6 @@
+#!/usr/bin/env Rscript
+
+
 #+
 # :Description: runs remotePARTS ARfit for all tiles in a folder structure
 #
