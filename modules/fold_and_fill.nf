@@ -13,10 +13,9 @@ process FOLD_AND_FILL {
 
     // TODO: remove hard-coded path
     def trendBasePath = "/data/level3"
-    def scriptBasePath = "/data/wf/codes_prm/cef"
 
     """
-    python ${scriptBasePath}/03_FoldAndFill.py ${trendBasePath} ${id}
+    python 03_FoldAndFill.py ${trendBasePath} ${id}
     """
 
 }

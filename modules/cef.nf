@@ -13,10 +13,8 @@ process CEF {
 
     // TODO: remove hard-coded path
     def trendBasePath = "/data/level3"
-    def scriptBasePath = "/data/wf/codes_prm/cef"
-
     """
-    python ${scriptBasePath}/04_cef.py ${trendBasePath} ${id}
+    python 04_cef.py ${trendBasePath} ${id}
     """
 
 }

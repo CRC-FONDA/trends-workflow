@@ -13,10 +13,9 @@ process PHENOLOGY_SOS_EOS {
 
     // TODO: remove hard-coded path
     def trendBasePath = "/data/level3"
-    def scriptBasePath = "/data/wf/codes_prm/cef"
 
     """
-    python ${scriptBasePath}/01_Phenology_sos_eos.py ${trendBasePath}/${endmember} ${id}
+    python 01_Phenology_sos_eos.py ${trendBasePath}/${endmember} ${id}
     """
 
 }

@@ -14,12 +14,11 @@ process GLS {
 
     // TODO: remove hard-coded path
     def trendBasePath = "/data/level3"
-    def scriptBasePath = "/data/wf/codes_prm/AR"
     def outPath = "gls-out"
 
     """
     mkdir ${outPath}
-    Rscript ${scriptBasePath}/02_GLS_LINUX.R ar-out/ 'DE' ${outPath}
+    Rscript 02_GLS_LINUX.R ar-out/ 'DE' ${outPath}
     """
 
 }
